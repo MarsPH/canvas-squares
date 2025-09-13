@@ -1,4 +1,3 @@
-// Get canvas and context (the "pen")
 const canvas = document.getElementById("myCanvas");
 const ctx = canvas.getContext("2d");
 /*
@@ -44,7 +43,7 @@ let i = 0;
 let j = 0;
 let lastSquare = null;
 
-stack = []
+stack = [] //to store the locations of the square
 
 function drawNext() {
   ctx.fillStyle = `rgb(
@@ -70,10 +69,18 @@ if (event.key === " "){
     drawNext();
 }
 else if (event.key === "Delete"){
-  //ctx.clearRect(0,0,canvas.width, canvas. height);
   let squareToClean = stack.pop();
   if(i >= 0 & j >= 0){
-  ctx.clearRect(squareToClean.x, squareToClean. y, squareToClean.w, squareToClean.h);
+  //ctx.clearRect(squareToClean.x, squareToClean. y, squareToClean.w, squareToClean.h); 
+
+  let gradient = ctx.createLinearGradient(0, 0, 200, 0);
+  gradient.addColorStop(0, "green");
+  gradient.addColorStop(0.7, "white");
+  gradient.addColorStop(1, "red");
+  
+  ctx.fillStyle = gradient
+  ctx.fillRect(squareToClean.x, squareToClean. y, squareToClean.w, squareToClean.h);
+
   if(j > 0){
   j--;
   }
@@ -93,6 +100,9 @@ else if (event.key === "Delete"){
   }
 }
 )
+
+  //ctx.clearRect(0,0,canvas.width, canvas. height);
+
 
 
 
