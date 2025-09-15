@@ -73,9 +73,9 @@ else if (event.key === "Delete"){
   if(i >= 0 & j >= 0){
   //ctx.clearRect(squareToClean.x, squareToClean. y, squareToClean.w, squareToClean.h); 
 
-  let gradient = ctx.createLinearGradient(0, 0, 200, 0);
+  let gradient = ctx.createLinearGradient(0, 200, 200, 0);
   gradient.addColorStop(0, "green");
-  gradient.addColorStop(0.7, "white");
+  gradient.addColorStop(0.7, "yellow");
   gradient.addColorStop(1, "red");
   
   ctx.fillStyle = gradient
