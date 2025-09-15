@@ -1,43 +1,5 @@
 const canvas = document.getElementById("myCanvas");
 const ctx = canvas.getContext("2d");
-/*
-// Draw rectangle
-ctx.fillStyle = "yellow";
-ctx.fillRect(50, 50, 150, 100);
-
-// Draw circle
-ctx.beginPath();
-ctx.arc(300, 200, 50, 0, Math.PI * 2);
-ctx.fillStyle = "blue";
-ctx.fill();
-
-// Draw line
-ctx.beginPath();
-ctx.moveTo(50, 300);
-ctx.lineTo(400, 350);
-ctx.strokeStyle = "green";
-ctx.lineWidth = 4;
-ctx.stroke();
-
-//Draw Cricle
-ctx.beginPath();
-ctx.arc(100,100,100, 0, Math.PI);
-ctx.fillStyle = "red";
-ctx.stroke();
-*/
-/* 
-for (let i = 0; i < 10; i++) {
-  for (let j = 0; j < 10; j++) {
-    ctx.fillStyle = `rgb(
-        ${Math.floor(255 - 25.5 * i)}
-        ${Math.floor(255 - 25.5 * j)}
-        0)`;
-    ctx.fillRect(j * 50, i * 50, 50, 50);
-  } 
-}
-  */
-
-
 
 let i = 0;
 let j = 0;
@@ -84,7 +46,8 @@ else if (event.key === "Delete"){
   if(j > 0){
   j--;
   }
-  if(j <= 0 && i != 0){
+  //Bug fixed -> if (i != 0) was causing the squares to be deleted in a loop as i could get less than 0
+  if(j <= 0 && i > 0){
     j = 9;
     i--;
   }
@@ -97,6 +60,7 @@ else if (event.key === "Delete"){
     ctx.clearRect(0,0,canvas.width, canvas. height);
     j = 0;
     i = 0;
+    
   }
 }
 )
