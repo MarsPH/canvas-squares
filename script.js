@@ -5,6 +5,16 @@ let i = 0;
 let j = 0;
 let lastSquare = null;//to track last square
 
+let maxSquareFitInCanvasVertically = 10; //columns
+let maxSquareFitInCanvasHoriziontally = 10; // rows
+
+let squareHeight = 50;
+let squareWidth = 50;
+
+let HeightColorStep = 255/maxSquareFitInCanvasVertically;
+let widthColorStep = 255/maxSquareFitInCanvasHoriziontally;
+
+
 stack = [] //to store the locations of the square
 
 function drawNext() {
@@ -12,18 +22,18 @@ function drawNext() {
   // blue color is not changing, only red and green, as the loop continues, 
   //they proceed to be darker.
   ctx.fillStyle = `rgb(
-    ${Math.floor(255 - 25.5 * i)}
-    ${Math.floor(255 - 25.5 * j)},
+    ${Math.floor(255 - HeightColorStep * i)}
+    ${Math.floor(255 - widthColorStep * j)},
     0)`;
   
-  ctx.fillRect(j * 50, i * 50, 50, 50);
+  ctx.fillRect(j * squareWidth, i * squareHeight, squareWidth, squareHeight);
 
-  lastSquare = { x: j * 50, y: i * 50, w: 50, h: 50 };
+  lastSquare = { x: j * squareWidth, y: i * squareHeight, w: squareWidth, h: squareHeight };
   stack.push(lastSquare);// pushes the last square done into the stack
 
   j++;
   //if the width reaches more than 10, go to the next line
-  if (j >= 10) {
+  if (j >= maxSquareFitInCanvasHoriziontally) {
     j = 0;// set it to beginning of the line
     i++;// next line
   }
@@ -31,7 +41,7 @@ function drawNext() {
 //eventlistener to listen for keys 
 document.addEventListener("keydown", (event) => {
 if (event.key === " "){
-  if (i < 10)// this condition is to stop drawing more than the size of canvas, only 10 lines fit
+  if (i < maxSquareFitInCanvasVertically)// this condition is to stop drawing more than the size of canvas, only 10 lines fit
     drawNext();
 }
 else if (event.key === "Delete"){
